@@ -1,0 +1,36 @@
+/* Minimal, readable styles */
+:root {
+  --bg: #0b1020;
+  --panel: #111731;
+  --text: #e7ecff;
+  --muted: #8ea0ff;
+  --accent: #7c9cff;
+  --radius: 16px;
+  --space: clamp(14px, 1.8vw, 22px);
+  --maxw: 980px;
+  --shadow: 0 10px 25px rgba(0,0,0,.35);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+.container { max-width: var(--maxw); padding: 0 var(--space); margin: 0 auto; }
+
+.site-header { position: sticky; top: 0; backdrop-filter: saturate(140%) blur(8px); background: rgba(11,16,32,.7); border-bottom: 1px solid rgba(255,255,255,.06); }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--space)*.9) var(--space); }
+.brand { margin: 0; font-size: clamp(22px, 3vw, 28px); letter-spacing: .5px; }
+nav a { color: var(--text); text-decoration: none; margin-left: 14px; padding: 8px 12px; border-radius: 999px; opacity: .85; }
+nav a.active, nav a:hover { background: rgba(255,255,255,.08); opacity: 1; }
+
+.hero { margin: calc(var(--space)*2) 0; background: linear-gradient(180deg, rgba(124,156,255,.12), transparent 55%); padding: calc(var(--space)*2); border-radius: var(--radius); box-shadow: var(--shadow); }
+.hero h2 { margin-top: 0; font-size: clamp(28px, 4vw, 36px); }
+.btn { display: inline-block; padding: 12px 18px; background: var(--accent); color: #0b1020; border-radius: 999px; text-decoration: none; font-weight: 600; box-shadow: var(--shadow); }
+
+.grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.card { background: var(--panel); padding: calc(var(--space)*1.2); border-radius: var(--radius); border: 1px solid rgba(255,255,255,.06); box-shadow: var(--shadow); }
+.card h3 { margin-top: 0; color: var(--muted); }
+
+.site-footer { margin-top: calc(var(--space)*3); border-top: 1px solid rgba(255,255,255,.06); }
+.site-footer .container { padding: calc(var(--space)*1.4) var(--space); opacity: .8; }
+
+.prose h2, .prose h3 { margin-bottom: .5em; }
+.prose ul { padding-left: 1.2em; }
+code { background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 6px; }
